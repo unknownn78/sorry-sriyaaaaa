@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Kanishka ❤️</title>
+
+<style>
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 32px;
+  padding: 20px;
+  color: white;
+}
+
+.active {
+  display: flex;
+}
+
+.slide1 { background: #ff758c; }
+.slide2 { background: #ff7eb3; }
+.slide3 { background: #ff9a9e; }
+.slide4 { background: #fad0c4; color: #333; }
+.slide5 { background: #ff4d6d; }
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+
+.small {
+  font-size: 16px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body onclick="nextSlide()">
+
+<!-- Slide 1 -->
+<div class="slide slide1 active">
+  <div>
+    Hi Kanishka ❤️<br>
+    <div class="small">(Tap anywhere to continue)</div>
+  </div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide slide2">
+  <div>I’ve been thinking about everything...</div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide slide3">
+  <div>
+    I kept bringing up your past<br>
+    and I know that hurt you 😔
+  </div>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide slide4">
+  <div>
+    I’m really sorry, Kanishka...<br><br>
+    I truly want to change.<br><br>
+    Can we start fresh again? ❤️<br><br>
+
+    <button onclick="yesClick(); event.stopPropagation();">
+      Yes ❤️
+    </button>
+  </div>
+</div>
+
+<!-- Final Slide -->
+<div class="slide slide5" id="finalMessage">
+  <div>
+    I promise this time will be different ❤️
+  </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://files.catbox.moe/7xq9y6.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+let musicStarted = false;
+let audio = document.getElementById("bgMusic");
+
+// manual slide + guaranteed music start
+function nextSlide() {
+
+  // start music on first tap
+  if (!musicStarted) {
+    audio.muted = false;
+    audio.play().then(() => {
+      musicStarted = true;
+    }).catch(() => {
+      console.log("Tap again if needed");
+    });
+  }
+
+  if (index < slides.length - 1) {
+    slides[index].classList.remove("active");
+    index++;
+    slides[index].classList.add("active");
+  }
+}
+
+// yes button
+function yesClick() {
+  slides[index].classList.remove("active");
+  document.getElementById("finalMessage").classList.add("active");
+  index = slides.length - 1;
+}
+</script>
+
+</body>
+</html>
